@@ -30,6 +30,16 @@ If two nines are legal, the active player can select both and place them togethe
 
 With no cards left to draw, an empty hand brings the saved face-up cards into play. The bottom cards are last, and a blind card that fails the current rule can force a pickup. Clearing all three groups ends the hand. The winner dialog offers **Play Again**, a return to the menu, or exit. A new hand needs the remaining players to agree to the rematch. The host then reshuffles and sends a fresh deal. [Game state, rematch requests, and deck synchronization](main.py)
 
+## From the last card to another deal
+
+Imagine Fern has used the hand and the face-up row and now has a single blind card left. Fern selects the card without seeing its rank. On a legal play it reaches the pile. With no cards left in any of the three groups, Fern wins. If its rank fails the pile rule, the pickup leaves Fern holding cards again and play continues. The initial three hidden cards are what make a one-card endgame uncertain even when every player's exposed row was visible.
+
+![Game Over dialog naming Fern as winner and showing one of three players requesting another hand](docs/screenshots/rematch-vote.png)
+
+*The V5 result dialog rendered with a sample three-seat result. The local Play Again button is disabled after voting. The counter still shows how many seats have agreed.*
+
+In the result window, the winner and the rematch count answer different questions. Fern won the completed hand. **Play Again** records a player's choice about the next hand. One vote at a three-seat table leaves the other players time to decide. A player who chooses the main menu leaves the rematch group. Once the remaining players agree, the host creates a fresh deck and sends a new deal. [Result dialog, rematch votes and fresh deal](main.py)
+
 ## Run locally
 
 Use Windows and Python 3.11 with `PySide6==6.7.3` and `pyqtdarktheme==2.1.0`. Run `python main.py` from the repository root on each machine. Guests enter the host's LAN IPv4 address, or `127.0.0.1` when using two copies locally. [Windows setup and two-player walkthrough](https://github.com/mikelit15/PalaceAppV5/blob/6ec625323a5ddd2e5c82b99e3cf155f7e8e16c0d/README.md#try-a-two-player-game)
